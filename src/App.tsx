@@ -415,10 +415,10 @@ export default function App() {
       {/* ================================================================= */}
       <section
         id="top"
-        className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-between px-2.5 pb-4 pt-[76px] sm:px-5 sm:pb-5 sm:pt-[88px] lg:px-8 lg:pb-6 lg:pt-[92px]"
+        className="relative z-10 flex w-full flex-col items-center px-2.5 pb-4 pt-[76px] sm:px-5 sm:pb-5 sm:pt-[88px] lg:min-h-[100svh] lg:justify-between lg:px-8 lg:pb-6 lg:pt-[92px]"
       >
         <div
-          className={`relative mx-auto my-auto flex h-[54vw] min-h-[240px] max-h-[72vh] w-full max-w-[1680px] items-center justify-center overflow-hidden rounded-2xl border bg-black shadow-2xl transition-all duration-700 ease-out sm:rounded-3xl ${
+          className={`relative mx-auto flex h-[56vw] min-h-[240px] max-h-[72vh] w-full max-w-[1680px] items-center justify-center overflow-hidden rounded-2xl border bg-black shadow-2xl transition-all duration-700 ease-out sm:rounded-3xl lg:my-auto lg:h-[54vw] ${
             isDark
               ? 'border-white/20 shadow-black/80'
               : 'border-black/15 shadow-black/25'
