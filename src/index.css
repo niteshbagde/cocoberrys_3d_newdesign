@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes jellyWobble {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(1.16, 0.84) skewX(-3deg);
+  }
+  45% {
+    transform: scale(0.9, 1.12) skewX(2deg);
+  }
+  65% {
+    transform: scale(1.06, 0.94);
+  }
+  82% {
+    transform: scale(0.98, 1.03);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+.animate-jelly {
+  animation: jellyWobble 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes charEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.82) rotate(-6deg);
+    filter: blur(6px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.06) rotate(2deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes charBreathe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes catBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+.animate-char-enter {
+  animation:
+    charEnter 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    charBreathe 3.6s ease-in-out 0.9s infinite;
+}
+
+.animate-tail-wag {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: tailWag 2.4s ease-in-out infinite;
+}
+
+.animate-cat-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catBlink 4.2s ease-in-out infinite;
+}
+
+@keyframes neonIgniteL2R {
+  0% {
+    opacity: 0.18;
+    transform: translateY(6px) scale(0.96);
+    filter: brightness(0.6);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.35);
+  }
+  65% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes neonColorCycle {
+  0%,
+  100% {
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 12px #60a5fa,
+      0 0 26px #2563eb,
+      0 0 52px #1d4ed8;
+  }
+  25% {
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 12px #fda4af,
+      0 0 26px #e11d48,
+      0 0 52px #be123c;
+  }
+  50% {
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 12px #c4b5fd,
+      0 0 26px #7c3aed,
+      0 0 52px #5b21b6;
+  }
+  75% {
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 12px #5eead4,
+      0 0 26px #0d9488,
+      0 0 52px #0f766e;
+  }
+}
+
+.neon-cocoberrys {
+  color: #ffffff;
+}
+
+.animate-neon-char {
+  animation:
+    neonIgniteL2R 0.75s cubic-bezier(0.22, 1, 0.36, 1) both,
+    neonColorCycle 10s ease-in-out infinite;
+}
+
+@keyframes cardFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-76deg) rotateX(6deg) scale(0.76) translateY(20px);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(7deg) rotateX(-2deg) scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) rotateX(0deg) scale(1) translateY(0px);
+  }
+}
+
+@keyframes modalLiteIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-card-flip {
+  transform-style: preserve-3d;
+  animation: cardFlipIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-lite {
+  animation: modalLiteIn 0.2s ease-out both;
+}
+
+@keyframes ribbonMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ribbon-marquee {
+  display: flex;
+  width: max-content;
+  animation: ribbonMarquee 28s linear infinite;
+}
+
+.animate-ribbon-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ribbon-marquee {
+    animation: none;
+  }
+}
