@@ -139,7 +139,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     setActiveView(isCapable ? '3d' : 'front');
     setAnimMode('auto');
     setKnitKey((k) => k + 1);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    document.getElementById('product-page-root')?.parentElement?.scrollTo({
+      top: 0,
+      behavior: 'auto',
+    });
   }, [product, isCapable]);
 
   const activeSize = product.sizes.includes(selectedSize)
@@ -170,6 +173,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
   return (
     <div
+      id="product-page-root"
       className={`relative min-h-screen w-full transition-colors duration-300 ${
         isDark ? 'text-white' : 'text-[#0a0a0c]'
       }`}

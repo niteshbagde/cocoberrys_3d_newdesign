@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { AmbientBackground } from './components/AmbientBackground';
 import { CartDrawer, CartItem } from './components/CartDrawer';
+import { ProductPage } from './components/ProductPage';
 import {
   BRAND_VIDEO_URL,
   COMBO_BANNER_URL,
@@ -28,9 +29,6 @@ import {
 
 const AtelierPage = lazy(() =>
   import('./components/AtelierPage').then((m) => ({ default: m.AtelierPage }))
-);
-const ProductPage = lazy(() =>
-  import('./components/ProductPage').then((m) => ({ default: m.ProductPage }))
 );
 
 const CATEGORIES = ['All', 'Paws & Puns', 'Best Sellers', 'Festive Drop', 'Kids'] as const;
@@ -179,19 +177,19 @@ export default function App() {
   };
 
   const openProductPage = (product: StoreProduct) => {
-    savedScrollYRef.current = window.scrollY;
     setQuickViewProduct(product);
   };
 
   const closeProductPage = () => {
-    const targetY = savedScrollYRef.current;
     setQuickViewProduct(null);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: targetY, behavior: 'auto' });
-      });
-    });
   };
+
+  useEffect(() => {
+    document.body.style.overflow = quickViewProduct ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [quickViewProduct]);
 
   if (view === 'atelier') {
     return (
@@ -204,56 +202,6 @@ export default function App() {
       >
         <AtelierPage onBackHome={openHome} />
       </Suspense>
-    );
-  }
-
-  if (quickViewProduct) {
-    return (
-      <div
-        className={`relative min-h-screen overflow-x-hidden transition-colors duration-300 ${
-          isDark ? 'bg-[#050507] text-white' : 'bg-white text-[#0a0a0c]'
-        }`}
-      >
-        <div className="pointer-events-none fixed inset-0 z-0">
-          <AmbientBackground theme={theme} />
-        </div>
-        <div
-          className={`pointer-events-none fixed inset-0 z-[1] backdrop-blur-[2px] transition-colors duration-500 ${
-            isDark ? 'bg-black/10' : 'bg-white/10'
-          }`}
-        />
-
-        <Suspense
-          fallback={
-            <div className="relative z-10 flex min-h-screen items-center justify-center text-sm opacity-70">
-              Loading Product Showcase...
-            </div>
-          }
-        >
-          <ProductPage
-            product={quickViewProduct}
-            isDark={isDark}
-            totalQty={totalCartCount}
-            onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            onOpenCart={() => setCartOpen(true)}
-            onOpenAtelier={() => {
-              setQuickViewProduct(null);
-              openAtelier();
-            }}
-            onBackHome={closeProductPage}
-            onSelectProduct={(p) => setQuickViewProduct(p)}
-            onAddToBag={handleAddToBag}
-          />
-        </Suspense>
-
-        <CartDrawer
-          open={cartOpen}
-          onClose={() => setCartOpen(false)}
-          items={cartItems}
-          onUpdateQty={handleUpdateQty}
-          onRemove={handleRemoveItem}
-        />
-      </div>
     );
   }
 
@@ -950,6 +898,29 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {quickViewProduct && (
+        <div
+          className={`fixed inset-0 z-40 overflow-y-auto backdrop-blur-md transition-colors duration-300 ${
+            isDark ? 'bg-[#050507]/85 text-white' : 'bg-white/85 text-[#0a0a0c]'
+          }`}
+        >
+          <ProductPage
+            product={quickViewProduct}
+            isDark={isDark}
+            totalQty={totalCartCount}
+            onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            onOpenCart={() => setCartOpen(true)}
+            onOpenAtelier={() => {
+              setQuickViewProduct(null);
+              openAtelier();
+            }}
+            onBackHome={closeProductPage}
+            onSelectProduct={(p) => setQuickViewProduct(p)}
+            onAddToBag={handleAddToBag}
+          />
+        </div>
+      )}
 
       <CartDrawer
         open={cartOpen}
