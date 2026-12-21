@@ -139,7 +139,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     setActiveView(isCapable ? '3d' : 'front');
     setAnimMode('auto');
     setKnitKey((k) => k + 1);
-    document.getElementById('product-page-root')?.parentElement?.scrollTo({
+    document.getElementById('product-page-root')?.scrollTo({
       top: 0,
       behavior: 'auto',
     });
@@ -174,82 +174,93 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   return (
     <div
       id="product-page-root"
-      className={`relative min-h-screen w-full transition-colors duration-300 ${
-        isDark ? 'text-white' : 'text-[#0a0a0c]'
+      className={`animate-modal-lite relative max-h-[92vh] w-full max-w-[1480px] overflow-y-auto rounded-2xl border shadow-2xl sm:rounded-3xl ${
+        isDark
+          ? 'border-white/20 bg-[#0d0f14] text-white'
+          : 'border-black/15 bg-white text-[#0a0a0c]'
       }`}
     >
-      {/* Top Bar */}
-      <header className="sticky top-0 z-40 w-full px-2.5 pt-3 sm:px-5 sm:pt-4 lg:px-8">
-        <div
-          className={`mx-auto flex w-full max-w-[1680px] items-center justify-between rounded-full border px-4 py-2.5 shadow-lg backdrop-blur-lg sm:px-5 ${
-            isDark
-              ? 'border-white/20 bg-black/45 text-white shadow-black/40'
-              : 'border-black/15 bg-white/55 text-[#0a0a0c] shadow-black/5'
+      {/* Popup Top Bar */}
+      <header
+        className={`sticky top-0 z-30 flex items-center justify-between border-b px-4 py-3 backdrop-blur-md sm:px-6 ${
+          isDark
+            ? 'border-white/10 bg-[#0d0f14]/90 text-white'
+            : 'border-black/10 bg-white/90 text-[#0a0a0c]'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={onBackHome}
+          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+            isDark ? 'hover:bg-white/10' : 'hover:bg-black/5'
           }`}
         >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to Store</span>
+        </button>
+
+        <div className="hidden items-center gap-2 text-xs opacity-75 md:flex">
+          <button type="button" onClick={onBackHome} className="hover:underline">
+            Home
+          </button>
+          <span>/</span>
+          <span>{product.category}</span>
+          <span>/</span>
+          <span className="max-w-[260px] truncate font-semibold opacity-100">
+            {product.title}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenCart}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+              isDark
+                ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+                : 'border-black/15 bg-black/5 text-[#0a0a0c] hover:bg-black/10'
+            }`}
+          >
+            <ShoppingBag className="h-3.5 w-3.5" />
+            Bag ({totalQty})
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label="Toggle theme"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
+              isDark
+                ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+                : 'border-black/15 bg-black/5 text-[#0a0a0c] hover:bg-black/10'
+            }`}
+          >
+            {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+          </button>
+
           <button
             type="button"
             onClick={onBackHome}
-            className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-              isDark ? 'hover:bg-white/10' : 'hover:bg-black/5'
+            aria-label="Close product popup"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
+              isDark
+                ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+                : 'border-black/15 bg-black/5 text-[#0a0a0c] hover:bg-black/10'
             }`}
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to Store</span>
+            <X className="h-4 w-4" />
           </button>
-
-          <div className="hidden items-center gap-2 text-xs opacity-75 md:flex">
-            <button type="button" onClick={onBackHome} className="hover:underline">
-              Home
-            </button>
-            <span>/</span>
-            <span>{product.category}</span>
-            <span>/</span>
-            <span className="max-w-[260px] truncate font-semibold opacity-100">
-              {product.title}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenCart}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-                isDark
-                  ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
-                  : 'border-black/15 bg-black/5 text-[#0a0a0c] hover:bg-black/10'
-              }`}
-            >
-              <ShoppingBag className="h-3.5 w-3.5" />
-              Bag ({totalQty})
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label="Toggle theme"
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
-                isDark
-                  ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
-                  : 'border-black/15 bg-black/5 text-[#0a0a0c] hover:bg-black/10'
-              }`}
-            >
-              {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
-          </div>
         </div>
       </header>
 
-      {/* Main Product Section */}
-      <main className="relative z-10 mx-auto w-full px-2.5 pb-8 pt-4 sm:px-5 sm:pb-10 sm:pt-5 lg:px-8 lg:pb-12 lg:pt-6">
+      {/* Main Product Content */}
+      <main className="mx-auto w-full p-3 sm:p-6 lg:p-8">
         <div
           key={product.id}
-          className={`mx-auto grid w-full max-w-[1680px] overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-2xl sm:rounded-3xl lg:grid-cols-12 ${
-            isCapable ? 'animate-card-flip' : 'animate-modal-lite'
-          } ${
+          className={`grid w-full overflow-hidden rounded-2xl border sm:rounded-3xl lg:grid-cols-12 ${
             isDark
-              ? 'border-white/20 bg-black/60 text-white shadow-black/70'
-              : 'border-black/15 bg-white/80 text-[#0a0a0c] shadow-black/10'
+              ? 'border-white/15 bg-[#12151c] text-white'
+              : 'border-black/10 bg-[#fafafa] text-[#0a0a0c]'
           }`}
         >
           {/* Left 7 Columns: Classic Left Thumbnail Rail + Main 3D/2D Stage */}

@@ -901,9 +901,10 @@ export default function App() {
 
       {quickViewProduct && (
         <div
-          className={`fixed inset-0 z-40 overflow-y-auto backdrop-blur-md transition-colors duration-300 ${
-            isDark ? 'bg-[#050507]/85 text-white' : 'bg-white/85 text-[#0a0a0c]'
-          }`}
+          className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-2.5 sm:p-5 lg:p-8"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeProductPage();
+          }}
         >
           <ProductPage
             product={quickViewProduct}
